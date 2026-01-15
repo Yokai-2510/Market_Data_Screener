@@ -1,0 +1,90 @@
+{
+  "app": { "name": "Market Data Screener", "mode": "gui", "log_level": "INFO", "timezone": "Asia/Kolkata" },
+
+  "paths": {
+    "credentials_path": "configs/credentials.json",
+    "token_cache_path": "data/token.json",
+    "log_file_path": "data/logs.txt",
+    "instrument_master_gz_path": "data/instruments.json.gz",
+    "instrument_master_json_path": "data/instruments.json",
+    "local_backup_csv_path": "data/exports.csv"
+  },
+
+  "auth": {
+    "mode": "playwright",
+    "token_reset_time_ist": "03:30",
+    "reuse_token": true,
+    "force_relogin": false,
+    "headless": true,
+    "slow_mo_ms": 0,
+    "max_login_retries": 3,
+    "login_timeout_sec": 60
+  },
+
+  "instruments": {
+    "master_url": "https://assets.upstox.com/market-quote/instruments/exchange/complete.json.gz",
+    "refresh_policy": { "mode": "age_hours", "max_age_hours": 24 },
+    "cache": { "enabled": true, "format": "json" }
+  },
+
+  "screener": {
+    "underlying": "NIFTY",
+    "include": { "spot": true, "futures": false, "options": true },
+    "expiry": { "mode": "nearest", "preferred_weekday": "THU" },
+    "options": { "type": "BOTH", "strikes_each_side": 20, "strike_step": "auto" },
+    "subscription_limit": { "max_instruments": 200 }
+  },
+
+  "websocket": {
+    "feed_type": "market_data",
+    "mode": "full",
+    "reconnect": { "enabled": true, "max_retries": 50, "backoff_sec": 2, "jitter_sec": 1 },
+    "heartbeat": { "enabled": true, "timeout_sec": 20 }
+  },
+
+  "processing": {
+    "normalize_ticks": true,
+    "dedupe": { "enabled": true, "dedupe_window_ms": 300 },
+    "throttle_ui_updates_ms": 250,
+    "error_policy": { "continue_on_tick_error": true, "max_consecutive_errors": 20 }
+  },
+
+  "output": {
+    "primary": "google_sheets",
+
+    "google_sheets": {
+      "enabled": true,
+      "spreadsheet_name": "MarketDataScreener",
+      "worksheet_name": "Ticks",
+      "create_if_missing": true,
+      "clear_on_start": false,
+      "write_mode": "append",
+
+      "batching": { "enabled": true, "flush_every_n_rows": 50, "flush_every_sec": 3 },
+
+      "formatting": {
+        "apply_header_style": true,
+        "freeze_header_row": true,
+        "auto_resize_columns": true
+      },
+
+      "columns": ["ts", "symbol", "instrument_key", "ltp", "volume", "oi", "bid", "ask"]
+    },
+
+    "local_backup_csv": {
+      "enabled": true,
+      "path": "data/exports.csv",
+      "batching": { "enabled": true, "flush_every_n_rows": 200, "flush_every_sec": 10 }
+    }
+  },
+
+  "ui": {
+    "enabled": true,
+    "appearance_mode": "dark",
+    "scaling": 1.0,
+    "accent_color": "#2F80ED",
+    "layout": { "sidebar_width": 240, "header_height": 70 },
+    "refresh": { "poll_snapshot_ms": 250 },
+    "tables": { "max_rows_live_table": 50 }
+  }
+}

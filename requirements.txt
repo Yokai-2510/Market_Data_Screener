@@ -1,0 +1,36 @@
+# ---------------------------
+# Core
+# ---------------------------
+requests>=2.31.0
+python-dotenv>=1.0.1
+PyYAML>=6.0.1
+loguru>=0.7.2
+
+# ---------------------------
+# Upstox SDK (REST APIs)
+# ---------------------------
+upstox-python-sdk>=2.8.0
+
+# ---------------------------
+# Market Data WebSocket (V3) + Protobuf decoding
+# ---------------------------
+websocket-client>=1.7.0
+protobuf>=4.25.3
+
+# ---------------------------
+# Instruments processing
+# ---------------------------
+pandas>=2.2.2
+tqdm>=4.66.4
+
+# ---------------------------
+# GUI (Modern Tkinter)
+# ---------------------------
+customtkinter>=5.2.2
+Pillow>=10.4.0
+
+# ---------------------------
+# Auto-login (Playwright + TOTP)
+# ---------------------------
+playwright>=1.41.2
+pyotp>=2.9.0

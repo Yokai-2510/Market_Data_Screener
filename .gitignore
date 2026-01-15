@@ -1,0 +1,62 @@
+# =========================
+# Market Data Screener
+# .gitignore
+# =========================
+
+# -------- Python --------
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+*.egg
+build/
+dist/
+pip-wheel-metadata/
+
+# -------- Virtual Environments --------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# -------- Jupyter / IPython --------
+.ipynb_checkpoints/
+profile_default/
+.ipython/
+
+# -------- OS / Editor --------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# -------- IDEs --------
+.vscode/
+.idea/
+*.iml
+
+# -------- Obsidian --------
+.obsidian/
+
+# -------- Logs --------
+*.log
+logs/
+data/logs.txt
+
+# -------- Secrets / Credentials --------
+configs/credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# -------- Runtime / Temp Data --------
+# (Instrument masters, tokens, temp screener dumps, exports)
+data/**
+!data/.gitkeep
+
+# -------- Playwright --------
+playwright/.cache/
