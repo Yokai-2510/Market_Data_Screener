@@ -1,0 +1,138 @@
+/**
+ * Function to log data into Sheet 3 based on the current time.
+ */
+function fillLogs() {
+  // Open the spreadsheet and get the sheets
+  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const logsSheet = spreadsheet.getSheetByName("Logs");
+  const filteredDataSheet = spreadsheet.getSheetByName("Filtered Data");
+  const completeOptionDataSheet = spreadsheet.getSheetByName("Complete Option Data");
+
+  if (!logsSheet || !filteredDataSheet || !completeOptionDataSheet) {
+    throw new Error("Required sheets (Logs, Filtered Data, or Complete Option Data) not found.");
+  }
+
+  // Get the current time
+  const now = new Date();
+  const currentTime = Utilities.formatDate(now, Session.getScriptTimeZone(), "HH:mm");
+
+  // Define constants
+  const startTime = "09:15";
+  const endTime = "15:30";
+
+  // Step 1: Clear Logs Data between 9:10 and 9:14
+  if (currentTime >= "09:10" && currentTime <= "09:14") {
+    const lastRow = logsSheet.getLastRow();
+    const lastColumn = logsSheet.getLastColumn();
+    logsSheet.getRange(5, 2, lastRow - 4, lastColumn - 1).clearContent(); // Clear all except Column A and first 4 rows
+    Logger.log("Logs data cleared except Column A and the first 4 rows.");
+    return;
+  }
+
+  // Step 2: Process data if time is within 09:15 and 15:30
+  if (currentTime >= startTime && currentTime <= endTime) {
+    const specifiedTimeCell = completeOptionDataSheet.getRange("E1").getValue(); // Time in cell E1
+    const clearFlag = completeOptionDataSheet.getRange("H1").getValue(); // TRUE/FALSE in cell H1
+    let specifiedTime = specifiedTimeCell;
+
+    if (typeof specifiedTime === "string" && specifiedTime.charAt(0) === "'") {
+      specifiedTime = specifiedTime.slice(1); // Remove the leading single quote
+      Logger.log(`Leading single quote removed. Time is now: ${specifiedTime}`);
+    }
+
+    if (specifiedTime instanceof Date) {
+      specifiedTime.setFullYear(now.getFullYear(), now.getMonth(), now.getDate()); // Normalize to today's date
+    } else {
+      const timeParts = specifiedTime.split(":");
+      if (timeParts.length === 2) {
+        const hours = parseInt(timeParts[0], 10);
+        const minutes = parseInt(timeParts[1], 10);
+        specifiedTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes);
+      } else {
+        Logger.log("Invalid or empty time in E1. Aborting script.");
+        return;
+      }
+    }
+
+    const formattedSpecifiedTime = Utilities.formatDate(specifiedTime, Session.getScriptTimeZone(), "HH:mm");
+
+    // Determine target row based on current time
+    const startRow = 4; // Logs data starts from row 4
+    const timeDifference = (new Date(`1970-01-01T${currentTime}:00Z`) - new Date(`1970-01-01T${startTime}:00Z`)) / 60000;
+    const targetRow = startRow + timeDifference;
+
+    if (targetRow < startRow) {
+      throw new Error("Specified time is earlier than the Logs start time.");
+    }
+
+    // Handle Clear Flag Logic
+    if (!clearFlag) {
+      const times = logsSheet.getRange(4, 1, logsSheet.getLastRow() - 3).getValues(); // Column A values
+
+      for (let i = 0; i < times.length; i++) {
+        let rowTime = times[i][0];
+
+        if (rowTime instanceof Date) {
+          rowTime = Utilities.formatDate(rowTime, Session.getScriptTimeZone(), "HH:mm");
+        } else {
+          rowTime = String(rowTime).trim();
+        }
+
+        const row = i + 4; // Actual row number in the sheet
+
+        if (rowTime === formattedSpecifiedTime) {
+          logsSheet.getRange(4, 3, row - 3, 1).clearContent(); // Clear Column C
+          logsSheet.getRange(4, 8, row - 3, 1).clearContent(); // Clear Column H
+          Logger.log(`OI Change columns cleared up to row ${row - 1} (time: ${formattedSpecifiedTime}).`);
+          break;
+        }
+      }
+
+      completeOptionDataSheet.getRange("H1").setValue(true); // Set clear flag to TRUE
+      Logger.log("Clear flag set to TRUE.");
+    }
+
+    // Copy static data from Filtered Data to Logs
+    const columnsMap = {
+      B: "D12", // CE OI
+      D: "F12", // CE LTP
+      E: "G12", // CE Volume
+      F: "H12", // CE IV
+      G: "D13", // PE OI
+      I: "F13", // PE LTP
+      J: "G13", // PE Volume
+      K: "H13", // PE IV
+    };
+
+    for (const [column, sourceCell] of Object.entries(columnsMap)) {
+      const value = filteredDataSheet.getRange(sourceCell).getValue();
+      const targetCell = `${column}${targetRow}`;
+      logsSheet.getRange(targetCell).setValue(value);
+    }
+
+    // Calculate and update OI Change for Columns C and H
+    const currentOIC = logsSheet.getRange(`B${targetRow}`).getValue();
+    const previousRowC = targetRow - 1;
+
+    if (previousRowC >= startRow) {
+      const previousOIC = logsSheet.getRange(`B${previousRowC}`).getValue();
+      const oiChangeC = currentOIC ? currentOIC - previousOIC : null; // Change to current - previous
+      logsSheet.getRange(`C${targetRow}`).setValue(
+        oiChangeC === 0 ? logsSheet.getRange(`C${previousRowC}`).getValue() : oiChangeC
+      );
+    }
+
+    const currentOIH = logsSheet.getRange(`G${targetRow}`).getValue();
+    const previousRowH = targetRow - 1;
+
+    if (previousRowH >= startRow) {
+      const previousOIH = logsSheet.getRange(`G${previousRowH}`).getValue();
+      const oiChangeH = currentOIH ? currentOIH - previousOIH : null; // Change to current - previous
+      logsSheet.getRange(`H${targetRow}`).setValue(
+        oiChangeH === 0 ? logsSheet.getRange(`H${previousRowH}`).getValue() : oiChangeH
+      );
+    }
+
+    Logger.log(`OI change calculated and updated for ${currentTime} in row ${targetRow}.`);
+  }
+}

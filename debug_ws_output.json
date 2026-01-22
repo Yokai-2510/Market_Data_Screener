@@ -1,0 +1,218 @@
+{
+  "type": "market_info",
+  "currentTs": "1768672594802",
+  "marketInfo": {
+    "segmentStatus": {
+      "BCD_FO": "NORMAL_CLOSE",
+      "NSE_EQ": "CLOSING_END",
+      "BSE_EQ": "CLOSING_END",
+      "BSE_INDEX": "CLOSING_END",
+      "NCD_FO": "NORMAL_CLOSE",
+      "NSE_INDEX": "CLOSING_END",
+      "NSE_FO": "NORMAL_CLOSE",
+      "BSE_FO": "NORMAL_CLOSE",
+      "MCX_FO": "NORMAL_CLOSE"
+    }
+  }
+},
+{
+  "feeds": {
+    "NSE_INDEX|Nifty Bank": {
+      "fullFeed": {
+        "indexFF": {
+          "ltpc": {
+            "ltp": 60095.15,
+            "ltt": "1768559400000",
+            "cp": 59580.15
+          },
+          "marketOHLC": {
+            "ohlc": [
+              {
+                "interval": "1d",
+                "open": 59590.35,
+                "high": 60235.15,
+                "low": 59510.5,
+                "close": 60095.15,
+                "ts": "1768501800000"
+              },
+              {
+                "interval": "I1",
+                "open": 60099.4,
+                "high": 60099.4,
+                "low": 60099.4,
+                "close": 60099.4,
+                "ts": "1768557600000"
+              }
+            ]
+          }
+        }
+      },
+      "requestMode": "full_d5"
+    },
+    "NSE_FO|52476": {
+      "fullFeed": {
+        "marketFF": {
+          "ltpc": {
+            "ltp": 372.5,
+            "ltt": "1768557599930",
+            "ltq": "30",
+            "cp": 603.45
+          },
+          "marketLevel": {
+            "bidAskQuote": [
+              {
+                "bidQ": "330",
+                "bidP": 372.5,
+                "askQ": "120",
+                "askP": 372.65
+              },
+              {
+                "bidQ": "420",
+                "bidP": 372.0,
+                "askQ": "60",
+                "askP": 372.7
+              },
+              {
+                "bidQ": "120",
+                "bidP": 371.6,
+                "askQ": "120",
+                "askP": 372.75
+              },
+              {
+                "bidQ": "30",
+                "bidP": 370.05,
+                "askQ": "120",
+                "askP": 372.8
+              },
+              {
+                "bidQ": "660",
+                "bidP": 370.0,
+                "askQ": "30",
+                "askP": 372.85
+              }
+            ]
+          },
+          "optionGreeks": {
+            "delta": -0.427,
+            "theta": -20.8018,
+            "gamma": 0.0003,
+            "vega": 40.9937,
+            "rho": -7.8579
+          },
+          "marketOHLC": {
+            "ohlc": [
+              {
+                "interval": "1d",
+                "open": 603.45,
+                "high": 603.45,
+                "low": 361.2,
+                "close": 372.5,
+                "vol": "8018730",
+                "ts": "1768501800000"
+              },
+              {
+                "interval": "I1",
+                "open": 380.3,
+                "high": 383.0,
+                "low": 370.0,
+                "close": 372.5,
+                "vol": "41880",
+                "ts": "1768557540000"
+              }
+            ]
+          },
+          "atp": 417.42,
+          "vtt": "8018730",
+          "oi": 1362390.0,
+          "iv": 0.11163711547851562,
+          "tbq": 38190.0,
+          "tsq": 144720.0
+        }
+      },
+      "requestMode": "full_d5"
+    },
+    "NSE_FO|52140": {
+      "fullFeed": {
+        "marketFF": {
+          "ltpc": {
+            "ltp": 570.0,
+            "ltt": "1768557599947",
+            "ltq": "30",
+            "cp": 385.2
+          },
+          "marketLevel": {
+            "bidAskQuote": [
+              {
+                "bidQ": "120",
+                "bidP": 566.85,
+                "askQ": "60",
+                "askP": 570.25
+              },
+              {
+                "bidQ": "60",
+                "bidP": 566.8,
+                "askQ": "300",
+                "askP": 570.3
+              },
+              {
+                "bidQ": "120",
+                "bidP": 566.7,
+                "askQ": "90",
+                "askP": 570.4
+              },
+              {
+                "bidQ": "30",
+                "bidP": 565.45,
+                "askQ": "120",
+                "askP": 571.05
+              },
+              {
+                "bidQ": "30",
+                "bidP": 565.3,
+                "askQ": "30",
+                "askP": 571.1
+              }
+            ]
+          },
+          "optionGreeks": {
+            "delta": 0.5746,
+            "theta": -20.3146,
+            "gamma": 0.0003,
+            "vega": 40.9645,
+            "rho": 10.2548
+          },
+          "marketOHLC": {
+            "ohlc": [
+              {
+                "interval": "1d",
+                "open": 395.05,
+                "high": 645.9,
+                "low": 395.05,
+                "close": 570.0,
+                "vol": "8716350",
+                "ts": "1768501800000"
+              },
+              {
+                "interval": "I1",
+                "open": 551.0,
+                "high": 571.2,
+                "low": 547.05,
+                "close": 570.0,
+                "vol": "34710",
+                "ts": "1768557540000"
+              }
+            ]
+          },
+          "atp": 536.67,
+          "vtt": "8716350",
+          "oi": 1561740.0,
+          "iv": 0.109100341796875,
+          "tbq": 79980.0,
+          "tsq": 102210.0
+        }
+      },
+      "requestMode": "full_d5"
+    }
+  },
+  "currentTs": "1768672594831"
+},
